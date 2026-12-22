@@ -1,1 +1,1 @@
-RPG IGRA — Сказочный Лес
+RPG IGRA — beta
