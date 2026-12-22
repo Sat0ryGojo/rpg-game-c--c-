@@ -1,15 +1,19 @@
-﻿[Bb]in/
-[Oo]bj/
-[Dd]ebug/
-[Rr]elease/
+# Build folders
+bin/
+obj/
 x64/
 x86/
-build/
-out/
+Debug/
+Release/
+release/
+
+# Visual Studio & user files
 .vs/
-*.exe
-*.dll
-*.obj
-*.pdb
 *.user
 *.suo
+*.userosscache
+*.sln.docstates
+*.pdb
+*.log
+*.exe
+*.dll
