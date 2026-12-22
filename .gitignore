@@ -1,0 +1,15 @@
+﻿[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+build/
+out/
+.vs/
+*.exe
+*.dll
+*.obj
+*.pdb
+*.user
+*.suo
