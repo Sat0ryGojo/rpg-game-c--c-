@@ -1,0 +1,19 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "GameGui: Запуск (Debug)",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "GameGui: Build",
+      "program": "${workspaceFolder}/GameGui/bin/Debug/net10.0/GameGui.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/GameGui",
+      "stopAtEntry": false,
+      "console": "internalConsole",
+      "env": {
+        "DOTNET_ROOT": "/home/fernar/.dotnet"
+      }
+    }
+  ]
+}

@@ -55,7 +55,7 @@
             label1.Name = "label1";
             label1.Size = new Size(113, 41);
             label1.TabIndex = 2;
-            label1.Text = "RPG TEXT";
+            label1.Text = "RPG IGRA";
             label1.TextAlign = ContentAlignment.MiddleCenter;
             label1.Click += label1_Click;
             // 

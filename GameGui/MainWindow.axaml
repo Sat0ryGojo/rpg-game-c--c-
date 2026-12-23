@@ -1,0 +1,59 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="GameGui.MainWindow"
+        Title="RPG IGRA — Сказочный Лес"
+        Width="800"
+        Height="450"
+        CanResize="False"
+        WindowStartupLocation="CenterScreen"
+        Background="#101816">
+    <Grid Width="800" Height="450">
+        <Panel x:Name="BgHost" />
+        <Canvas Width="800" Height="450">
+            <Border Canvas.Left="655" Canvas.Top="9" Width="133" Height="41"
+                    Background="#871E232D">
+                <TextBlock Text="RPG IGRA"
+                           FontSize="19"
+                           Foreground="White"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center" />
+            </Border>
+
+            <Border x:Name="BtnPlay" Canvas.Left="12" Canvas.Top="72" Width="176" Height="52"
+                    Background="#871E232D" Cursor="Hand">
+                <TextBlock Text="ИГРАТЬ"
+                           FontSize="28"
+                           Foreground="White"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center" />
+            </Border>
+
+            <Border x:Name="BtnSettings" Canvas.Left="12" Canvas.Top="137" Width="176" Height="38"
+                    Background="#871E232D" Cursor="Hand">
+                <TextBlock Text="НАСТРОЙКИ"
+                           FontSize="18"
+                           Foreground="White"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center" />
+            </Border>
+
+            <Border x:Name="BtnExit" Canvas.Left="12" Canvas.Top="186" Width="176" Height="38"
+                    Background="#871E232D" Cursor="Hand">
+                <TextBlock Text="ВЫХОД"
+                           FontSize="18"
+                           Foreground="White"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center" />
+            </Border>
+        
+            <Border x:Name="BtnMultiplayer" Canvas.Left="12" Canvas.Top="235" Width="176" Height="38" IsHitTestVisible="True"
+                    Background="#871E232D" Cursor="Hand">
+                <TextBlock Text="СЕТЕВАЯ ИГРА"
+                           FontSize="18"
+                           Foreground="White"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center" />
+            </Border>
+        </Canvas>
+    </Grid>
+</Window>

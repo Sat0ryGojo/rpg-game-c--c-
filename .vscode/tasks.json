@@ -1,0 +1,65 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "GameGui: Build",
+      "type": "process",
+      "command": "/home/fernar/.dotnet/dotnet",
+      "args": [
+        "build",
+        "${workspaceFolder}/GameGui/GameGui.csproj"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": [
+        "$msCompile"
+      ],
+      "presentation": {
+        "reveal": "silent",
+        "clear": true
+      }
+    },
+    {
+      "label": "GameGui: Run",
+      "type": "process",
+      "command": "/home/fernar/.dotnet/dotnet",
+      "args": [
+        "run",
+        "--project",
+        "${workspaceFolder}/GameGui/GameGui.csproj"
+      ],
+      "group": "none",
+      "problemMatcher": [
+        "$msCompile"
+      ],
+      "presentation": {
+        "reveal": "always",
+        "clear": true
+      }
+    },
+    {
+      "label": "GameGui: Restore",
+      "type": "process",
+      "command": "/home/fernar/.dotnet/dotnet",
+      "args": [
+        "restore",
+        "${workspaceFolder}/GameGui/GameGui.csproj"
+      ],
+      "group": "none",
+      "problemMatcher": []
+    },
+    {
+      "label": "GameGui: Clean",
+      "type": "process",
+      "command": "/home/fernar/.dotnet/dotnet",
+      "args": [
+        "clean",
+        "${workspaceFolder}/GameGui/GameGui.csproj"
+      ],
+      "group": "none",
+      "problemMatcher": []
+    }
+  ]
+}

@@ -508,7 +508,7 @@ namespace WinFormsApp1
 
             float lvlBonus = 1f + (level - 1) * 0.12f;
 
-            if (weapon == 0) // Меч
+            if (weapon == 0) // меч
             {
                 attackCd = 0.30f;
                 swingTimer = 0.16f;
@@ -533,7 +533,7 @@ namespace WinFormsApp1
                     }
                 }
             }
-            else if (weapon == 1) // Лук
+            else if (weapon == 1) // лук
             {
                 attackCd = 0.26f;
                 bool crit = rng.NextDouble() < 0.28;
@@ -551,7 +551,7 @@ namespace WinFormsApp1
                     Radius = 3f
                 });
             }
-            else // Посох (огненный/магический шар с AoE)
+            else // посох 
             {
                 attackCd = 0.48f;
                 projectiles.Add(new Projectile
@@ -584,7 +584,7 @@ namespace WinFormsApp1
             if (hurtFlash > 0) hurtFlash -= dt;
             if (shakeTime > 0) shakeTime -= dt;
 
-            // Движение игрока
+            // двiжiнiя
             float moveX = 0, moveY = 0;
             if (dashTimer > 0)
             {
@@ -608,7 +608,7 @@ namespace WinFormsApp1
             px = Math.Clamp(px + moveX, 24, WorldSize - 24);
             py = Math.Clamp(py + moveY, 24, WorldSize - 24);
 
-            // Коллизия с деревьями
+            // коллизия
             foreach (var t in trees)
             {
                 float dx = px - t.X;
@@ -628,13 +628,13 @@ namespace WinFormsApp1
             if (mouseLeftDown && attackCd <= 0)
                 PerformAttack();
 
-            // Камера плавно следует за героем
+            // камера
             float targetCamX = Math.Clamp(px - VW / 2f, 0, WorldSize - VW);
             float targetCamY = Math.Clamp(py - VH / 2f, 0, WorldSize - VH);
             camX += (targetCamX - camX) * MathF.Min(1f, dt * 10f);
             camY += (targetCamY - camY) * MathF.Min(1f, dt * 10f);
 
-            // Спавн монстров
+            // спавн мобов
             wave = 1 + kills / 8;
             float diffMult = settings.Difficulty == 0 ? 0.75f : (settings.Difficulty == 2 ? 1.35f : 1.0f);
             spawnTimer -= dt;
@@ -645,7 +645,7 @@ namespace WinFormsApp1
                 spawnTimer = MathF.Max(0.55f, (2.2f - wave * 0.12f) / diffMult);
             }
 
-            // Светлячки
+            // светлячке
             foreach (var f in fireflies)
             {
                 f.Phase += dt * 2.2f;
@@ -653,7 +653,7 @@ namespace WinFormsApp1
                 f.Y += MathF.Sin(f.Phase * 0.7f) * f.Speed * dt;
             }
 
-            // Монстры
+            // мобы злие
             for (int i = enemies.Count - 1; i >= 0; i--)
             {
                 var e = enemies[i];
@@ -666,7 +666,7 @@ namespace WinFormsApp1
 
                 if (dist > 1f)
                 {
-                    if (e.Kind == 2 && dist < 115f) // Висп держит дистанцию и стреляет
+                    if (e.Kind == 2 && dist < 115f) // держать дистанция и стрелять
                     {
                         if (dist < 75f)
                         {
@@ -698,7 +698,7 @@ namespace WinFormsApp1
                     }
                 }
 
-                // Отталкивание
+                // кнок и отталкивания 
                 e.X += e.KnockX * dt;
                 e.Y += e.KnockY * dt;
                 e.KnockX *= MathF.Pow(0.05f, dt);
@@ -707,7 +707,7 @@ namespace WinFormsApp1
                 e.X = Math.Clamp(e.X, 20, WorldSize - 20);
                 e.Y = Math.Clamp(e.Y, 20, WorldSize - 20);
 
-                // Контактный урон игроку
+                // урон по игроку контактный  
                 if (dist < e.Radius + 7f && invulnTimer <= 0)
                 {
                     DamagePlayer(e.ContactDamage * diffMult);
@@ -724,7 +724,7 @@ namespace WinFormsApp1
                 }
             }
 
-            // Снаряды
+            // пульки
             for (int i = projectiles.Count - 1; i >= 0; i--)
             {
                 var p = projectiles[i];
@@ -737,7 +737,7 @@ namespace WinFormsApp1
 
                 bool remove = p.Life <= 0 || p.X < 0 || p.Y < 0 || p.X > WorldSize || p.Y > WorldSize;
 
-                // Столкновение с деревом
+                // столкновения с дубом
                 if (!remove)
                 {
                     foreach (var t in trees)
@@ -785,7 +785,7 @@ namespace WinFormsApp1
                 if (remove) projectiles.RemoveAt(i);
             }
 
-            // Лут
+            // лут
             for (int i = pickups.Count - 1; i >= 0; i--)
             {
                 var pk = pickups[i];
@@ -805,7 +805,7 @@ namespace WinFormsApp1
                 }
             }
 
-            // Частицы
+            // партиклы 
             for (int i = particles.Count - 1; i >= 0; i--)
             {
                 var pt = particles[i];
@@ -815,7 +815,7 @@ namespace WinFormsApp1
                 if (pt.Life <= 0) particles.RemoveAt(i);
             }
 
-            // Всплывающие цифры урона
+            // цифарки урона
             for (int i = texts.Count - 1; i >= 0; i--)
             {
                 var tx = texts[i];
@@ -873,7 +873,7 @@ namespace WinFormsApp1
             hurtFlash = 0.28f;
             AddShake(0.16f, 3.0f);
 
-            // Броня поглощает половину урона (как в cpp-core)
+            // броня поглощает пол урона com:fernarmagellan (взято из логики cpp-core, Sat0ryGojo)
             if (armor > 0)
             {
                 float absorbed = MathF.Min(armor, dmg * 0.5f);
@@ -947,10 +947,10 @@ namespace WinFormsApp1
             float ox = -camX + (shakeTime > 0 ? (float)(rng.NextDouble() * 2 - 1) * shakePower : 0);
             float oy = -camY + (shakeTime > 0 ? (float)(rng.NextDouble() * 2 - 1) * shakePower : 0);
 
-            // Базовая трава сказочного леса
+            // травка
             g.Clear(Color.FromArgb(24, 52, 40));
 
-            // Пиксельные тайлы земли, тропинок и травинок
+            // тайлы земли 
             int startTx = Math.Max(0, (int)(camX / 16) - 1);
             int endTx = Math.Min(WorldSize / 16, (int)((camX + VW) / 16) + 2);
             int startTy = Math.Max(0, (int)(camY / 16) - 1);
@@ -976,7 +976,7 @@ namespace WinFormsApp1
                 }
             }
 
-            // Светящиеся грибы
+            // грибы
             foreach (var m in mushrooms)
             {
                 float sx = m.X + ox, sy = m.Y + oy;
@@ -987,7 +987,7 @@ namespace WinFormsApp1
                 g.DrawImage(sprMushroom, sx - 4, sy - 6, 8, 8);
             }
 
-            // Лут
+            // лут x2
             foreach (var pk in pickups)
             {
                 float bob = MathF.Sin(elapsedTotal * 5f + pk.X) * 2f;
@@ -995,10 +995,10 @@ namespace WinFormsApp1
                 g.DrawImage(spr, pk.X + ox - 5, pk.Y + oy - 6 + bob, 10, 10);
             }
 
-            // Сортируем по Y (герой, монстры, деревья) для эффекта глубины
+            // сортировка сущностей по координате y для эффекта глубины
             var drawList = new List<(float y, Action draw)>();
 
-            // Герой
+            // перонаж
             drawList.Add((py, () =>
             {
                 float sx = px + ox, sy = py + oy;
@@ -1013,7 +1013,7 @@ namespace WinFormsApp1
                         g.DrawImage(sprHero, new RectangleF(sx - 6, sy - 10, 12, 15));
                 }
 
-                // Оружие в руке по направлению мыши
+                // наводка по управлению мышкой
                 var (wmx, wmy) = GetWorldMouse();
                 float ang = MathF.Atan2(wmy - py, wmx - px);
                 float wx2 = sx + MathF.Cos(ang) * 11f;
@@ -1039,7 +1039,7 @@ namespace WinFormsApp1
                     g.FillRectangle(orb, wx2 - 2, wy2 - 2, 4, 4);
                 }
 
-                // Дуга взмаха меча
+                // геомтрия взамаха мечом
                 if (swingTimer > 0)
                 {
                     using var slashPen = new Pen(Color.FromArgb(210, 230, 255, 255), 3);
@@ -1048,7 +1048,7 @@ namespace WinFormsApp1
                 }
             }));
 
-            // Монстры
+            // мобы монстрики
             foreach (var e in enemies)
             {
                 float sx = e.X + ox, sy = e.Y + oy;
@@ -1079,7 +1079,7 @@ namespace WinFormsApp1
                         g.FillRectangle(flash, ex - w / 2, ey - h + 6 - hop, w, h);
                     }
 
-                    // Полоска HP над раненым монстром
+                    // полоска хп над враждебным мобом
                     if (enemy.Hp < enemy.MaxHp)
                     {
                         float pct = Math.Clamp(enemy.Hp / enemy.MaxHp, 0f, 1f);
@@ -1090,7 +1090,7 @@ namespace WinFormsApp1
                 }));
             }
 
-            // Деревья
+            // деревья
             foreach (var t in trees)
             {
                 float sx = t.X + ox, sy = t.Y + oy;
@@ -1110,30 +1110,30 @@ namespace WinFormsApp1
             drawList.Sort((a, b) => a.y.CompareTo(b.y));
             foreach (var item in drawList) item.draw();
 
-            // Снаряды
+            // пульки
             foreach (var p in projectiles)
             {
                 float sx = p.X + ox, sy = p.Y + oy;
-                if (p.Kind == 1) // Стрела
+                if (p.Kind == 1) // стрела
                 {
                     float a = MathF.Atan2(p.Vy, p.Vx);
                     using var pen = new Pen(p.Crit ? Color.Gold : Color.FromArgb(245, 225, 185), 2);
                     g.DrawLine(pen, sx - MathF.Cos(a) * 5, sy - MathF.Sin(a) * 5, sx + MathF.Cos(a) * 4, sy + MathF.Sin(a) * 4);
                 }
-                else if (p.Kind == 2) // Магический шар посоха
+                else if (p.Kind == 2) // шар посоха
                 {
                     using var outer = new SolidBrush(Color.FromArgb(160, 199, 125, 255));
                     g.FillEllipse(outer, sx - 5, sy - 5, 10, 10);
                     g.FillRectangle(Brushes.White, sx - 2, sy - 2, 4, 4);
                 }
-                else // Вражеский заряд виспа
+                else // вражеский снаряд
                 {
                     using var b = new SolidBrush(Color.FromArgb(255, 70, 180));
                     g.FillEllipse(b, sx - 3, sy - 3, 6, 6);
                 }
             }
 
-            // Частицы
+            // партиклы 
             foreach (var pt in particles)
             {
                 int a = Math.Clamp((int)(pt.Life * 400), 20, 255);
@@ -1141,7 +1141,7 @@ namespace WinFormsApp1
                 g.FillRectangle(b, pt.X + ox - 1, pt.Y + oy - 1, 2, 2);
             }
 
-            // Светлячки
+            // светляки 
             foreach (var f in fireflies)
             {
                 float sx = f.X + ox, sy = f.Y + oy;
@@ -1151,7 +1151,7 @@ namespace WinFormsApp1
                 g.FillRectangle(b, sx, sy, 2, 2);
             }
 
-            // Всплывающий текст урона
+            // всплывающий текст урона
             using var dmgFont = new Font("Consolas", 7f, FontStyle.Bold);
             foreach (var tx in texts)
             {
@@ -1160,7 +1160,6 @@ namespace WinFormsApp1
                 g.DrawString(tx.Text, dmgFont, b, tx.X + ox - 8, tx.Y + oy);
             }
 
-            // Вспышки получения урона / хила
             if (hurtFlash > 0)
             {
                 using var b = new SolidBrush(Color.FromArgb(Math.Clamp((int)(hurtFlash * 220), 0, 100), 255, 30, 30));
@@ -1181,7 +1180,7 @@ namespace WinFormsApp1
             using var fSmall = new Font("Consolas", 7f, FontStyle.Bold);
             using var fBig = new Font("Consolas", 13f, FontStyle.Bold);
 
-            // Левый верх — HP, Броня, XP
+            // левый угол (армор, хп, икспа)
             g.FillRectangle(hudBg, 6, 6, 132, 44);
             g.DrawRectangle(Pens.DimGray, 6, 6, 132, 44);
 
@@ -1189,13 +1188,13 @@ namespace WinFormsApp1
             DrawBar(g, 12, 23, 120, 7, armor / maxArmor, Color.FromArgb(0, 180, 216), $"ARM {(int)armor}/{(int)maxArmor}", fSmall);
             DrawBar(g, 12, 33, 120, 6, (float)xp / xpToNext, Color.FromArgb(245, 190, 55), $"LVL {level}", fSmall);
 
-            // Правый верх — Волна и Убийства
+            // правый угол волна и убийства 
             g.FillRectangle(hudBg, VW - 116, 6, 110, 26);
             g.DrawRectangle(Pens.DimGray, VW - 116, 6, 110, 26);
             g.DrawString($"ВОЛНА: {wave}", fSmall, Brushes.LightGreen, VW - 110, 10);
             g.DrawString($"УБИТО: {kills}", fSmall, Brushes.White, VW - 110, 20);
 
-            // Низ по центру — Панель оружия и скиллов
+            // пнель оружия и скилов
             int bx = (VW - 252) / 2;
             int by = VH - 30;
             g.FillRectangle(hudBg, bx, by, 252, 24);
@@ -1208,13 +1207,13 @@ namespace WinFormsApp1
             DrawSlot(g, bx + 186, by + 3, 30, "Spc", false, dashCd / 1.6f, fSmall);
             DrawSlot(g, bx + 220, by + 3, 28, "E", false, novaCd / 6.0f, fSmall);
 
-            // Оверлей Паузы / Смерти
+            // гуи пауза / смерть
             if (isPaused || isGameOver)
             {
                 using var dim = new SolidBrush(Color.FromArgb(175, 10, 12, 16));
                 g.FillRectangle(dim, 0, 0, VW, VH);
 
-                string title = isGameOver ? "ТЫ ПАЛ В ЛЕСУ" : "ПАУЗА";
+                string title = isGameOver ? "ТЫ СДОХ В ЛЕСУ" : "ПАУЗА";
                 Color titleCol = isGameOver ? Color.FromArgb(255, 85, 85) : Color.FromArgb(114, 239, 221);
                 using var tb = new SolidBrush(titleCol);
 

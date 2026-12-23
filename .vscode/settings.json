@@ -1,0 +1,25 @@
+{
+  "dotnet.defaultSolution": "GameGui/GameGui.sln",
+  "terminal.integrated.env.linux": {
+    "DOTNET_ROOT": "/home/fernar/.dotnet",
+    "PATH": "/home/fernar/.dotnet:/home/fernar/.local/bin:${env:PATH}"
+  },
+  "files.exclude": {
+    "**/bin": true,
+    "**/obj": true
+  },
+  "files.watcherExclude": {
+    "**/bin/**": true,
+    "**/obj/**": true,
+    "**/.godot/**": true,
+    "**/new-game-project/**": true,
+    "**/Assets/bg_frames/**": true
+  },
+  "search.exclude": {
+    "**/bin": true,
+    "**/obj": true,
+    "**/.godot": true,
+    "**/new-game-project": true,
+    "**/Assets/bg_frames": true
+  }
+}

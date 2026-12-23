@@ -1,0 +1,9 @@
+{
+  "recommendations": [
+    "ms-dotnettools.csdevkit",
+    "AvaloniaTeam.vscode-avalonia",
+    "ms-vscode.cpptools",
+    "usernamehw.errorlens",
+    "pkief.material-icon-theme"
+  ]
+}
